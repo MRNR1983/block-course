@@ -50,7 +50,7 @@
     quien.className = 'bc-quien';
     quien.textContent = leer() + ' · change';
     quien.title = 'Change name';
-    quien.addEventListener('click', function () { pedirNombre(function () { quien.textContent = leer() + ' · change'; enviar('entro'); }); });
+    quien.addEventListener('click', function () { pedirNombre(function () { quien.textContent = leer() + ' · change'; personalizar(); enviar('entro'); }); });
     document.body.appendChild(quien);
     if (leccion === 'index') return;
     var clave = 'bc_fin_' + leccion;
@@ -66,6 +66,7 @@
       b.textContent = 'Lesson done';
       b.disabled = true;
       candados();
+      personalizar();
     });
     document.body.appendChild(b);
   }
@@ -101,12 +102,36 @@
     return true;
   }
 
+  function personalizar() {
+    var n = leer();
+    if (!n) return;
+    var h1 = document.querySelector('h1');
+    if (!h1) return;
+    if (!h1.dataset.original) h1.dataset.original = h1.textContent;
+    var saludo = document.getElementById('bc-saludo');
+    if (!saludo) {
+      saludo = document.createElement('p');
+      saludo.id = 'bc-saludo';
+      saludo.style.cssText = 'margin:6px 0 0;font-weight:600;opacity:.9';
+      h1.insertAdjacentElement('afterend', saludo);
+    }
+    if (leccion === 'index') {
+      h1.textContent = n + "'s " + h1.dataset.original;
+      var sig = 1;
+      while (terminada(sig)) sig++;
+      saludo.textContent = 'Hi ' + n + '! ' + (sig > 7 ? 'You finished the whole course. Amazing work.' : (sig === 1 ? 'Start with lesson 1 when you are ready.' : 'Next up for you: lesson ' + sig + '.'));
+    } else {
+      saludo.textContent = terminada(Number(leccion)) ? 'Well done, ' + n + '. This lesson is finished.' : "Let's go, " + n + '. Finish the challenges, then press "I finished this lesson".';
+    }
+  }
+
   function arrancar() {
     enviar('entro');
     if (bloquearLeccion()) return;
     interfaz();
     candados();
-    new MutationObserver(candados).observe(document.body, { childList: true, subtree: true });
+    personalizar();
+    new MutationObserver(function () { candados(); if (!document.getElementById('bc-saludo')) personalizar(); }).observe(document.body, { childList: true, subtree: true });
   }
 
   function iniciar() {
