@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f9a2f">
+<meta name="description" content="A free course in simple English: build a block game in the browser, step by step.">
+<title>Block Course</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Block Course</h1>
+<p>Build your own block game in the browser, step by step. Every lesson has a live 3D world, code you can change, challenges, a quiz and new English words. It works on a computer and on a phone.</p>
+<div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+<p id="count" style="margin-top:8px"></p>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="idx" id="list"></div>
+<section class="sec">
+<h2>How to use this course</h2>
+<ul class="plain">
+<li>Do one lesson per session, about one hour. Start with lesson 1.</li>
+<li>Every lesson starts with a world you can play with. Then read How it works, do the challenges and the quiz.</li>
+<li>A lesson is done when all its challenges are checked. Your progress stays in this browser.</li>
+<li>Everything is in English on purpose: most programming is written in English, so you learn both at the same time.</li>
+</ul>
+</section>
+<p class="foot">Free and open. Made with three.js. The code is on GitHub: <a href="https://github.com/MRNR1983/block-course">github.com/MRNR1983/block-course</a></p>
+</div></main>
+<script src="assets/engine-meta.js"></script>
+<script>
+{
+const p=(()=>{try{return JSON.parse(localStorage.getItem("bc-progress")||"{}")||{}}catch(e){return{}}})();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=window.BC_LESSONS;
+const done=L.filter(l=>p[l.n]).length;
+document.getElementById("list").innerHTML=L.map(l=>`<a href="lessons/${l.n}/" class="${p[l.n]?"done":""}"><span class="num">${l.n}</span><span><b>${esc(l.title)}</b><span>${esc(l.short)}</span></span><small>${p[l.n]?"Done":l.min+" min"}</small></a>`).join("");
+document.getElementById("bar").style.width=Math.round(done/L.length*100)+"%";
+document.getElementById("count").textContent=`${done} of ${L.length} lessons done`;
+}
+</script>
+</body>
+</html>

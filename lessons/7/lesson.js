@@ -1,0 +1,1 @@
+document.body.innerHTML='<header class="band top"><div class="wrap"><a class="home" href="../../">All lessons</a><h1>Lesson 7: Multiplayer</h1><p>This lesson is almost ready. Come back soon.</p></div></header>';
