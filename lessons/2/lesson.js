@@ -58,10 +58,10 @@ links:[
 ["W3Schools: JavaScript for loop","https://www.w3schools.com/js/js_loop_for.asp","Short pages with a Try it yourself button: change the loop and run it right away."]],
 words:[["loop","code that repeats again and again"],["nested","one thing inside another, like a loop inside a loop"],["grid","squares in rows and columns"],["row","a line of squares from left to right"],["column","a line of squares from top to bottom"],["counter","a number that goes up by 1 each time"],["remainder","what is left after you divide; the % sign"],["pattern","a rule that repeats, like a chessboard"],["odd / even","odd numbers end in 1, 3, 5, 7, 9; even numbers end in 0, 2, 4, 6, 8"],["repeat","to do something again"]],
 guide:[
-["10 min · Play","He changes size, type and pattern freely. Ask him to predict the number of blocks before each change."],
+["10 min · Play","The student changes size, type and pattern freely. Ask the student to predict the number of blocks before each change."],
 ["15 min · Watch the loop","Build speed 1 with show the loop on. Point at x and z in the corner while the floor grows: x changes slowly, z changes fast. That is the nested loop."],
-["15 min · Challenges","All five. For the chessboard, ask him to explain why (x + z) % 2 makes it."],
-["10 min · Quiz and words","He reads the code box out loud in English: for, let, if, place."],
+["15 min · Challenges","All five. For the chessboard, ask the student to explain why (x + z) % 2 makes it."],
+["10 min · Quiz and words","The student reads the code box out loud in English: for, let, if, place."],
 ["10 min · Paper","Draw a 4 × 4 grid on paper and run the loop by hand, writing x and z in each square."]],
 init(ctx){
 const w=BC.world(ctx.fig,{dist:22,pitch:.7,yaw:.7,target:[0,0,0]});

@@ -55,10 +55,10 @@ links:[
 ["The Coding Train","https://thecodingtrain.com","Fun video lessons about coding games, art and simulations."]],
 words:[["block","a cube, the smallest piece of the world"],["size","how big something is"],["speed","how fast it turns; minus means the other direction"],["axis / axes","a line to measure position; x, y and z are three axes"],["rotate","to turn around a point"],["texture","the picture painted on each face"],["point","a place in space, with x, y and z numbers"],["triangle","a shape with 3 corners; 3D worlds are made of them"],["perspective","far things look smaller"],["pixel","one tiny square of color on the screen"],["frame","one picture of the game; about 60 every second"],["variable","a box with a name that keeps a value"],["GPU","the graphics card; it draws the triangles very fast"],["library","code that other people wrote, free for you to use"]],
 guide:[
-["10 min · Play","Let him move every slider with no explanation. Ask: what does each one do?"],
+["10 min · Play","Let the student move every slider with no explanation. Ask: what does each one do?"],
 ["15 min · How it works","Read the five parts together. Turn on triangles and count to 12. Turn on axes and point at x, y and z in the room."],
-["15 min · Challenges","He does all six. The last two must be done in the Code panel."],
-["10 min · Quiz and words","He reads the words out loud in English and answers the quiz."],
+["15 min · Challenges","The student does all six. The last two must be done in the Code panel."],
+["10 min · Quiz and words","The student reads the words out loud in English and answers the quiz."],
 ["10 min · History","Read the timeline. Ask: what game would you make with blocks? Write the answer down for lesson 7."]],
 init(ctx){
 const w=BC.world(ctx.fig,{dist:6.2,pitch:.4,yaw:.6,target:[0,.3,0]});

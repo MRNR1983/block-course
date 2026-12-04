@@ -17,7 +17,7 @@ how:{lead:"If every block were random, the world would look like TV static. Nois
 ["Height","The noise number times world.height gives how tall each column is. Bigger height, bigger mountains."],
 ["Scale","Scale stretches the noise. Big scale: long soft hills. Small scale: sharp spikes."],
 ["Layers","Grass on top, dirt under it, stone deeper. Low land next to water becomes sand. High peaks become stone."]],
-note:"Look at FPS (frames per second) in the corner. Your computer does three jobs: the CPU calculates the blocks, the RAM keeps them in memory, and the GPU draws the triangles. A bigger world asks more from all three. A phone has less power than a gaming PC, so this page makes the world smaller on phones. When we build a PC, this is why the parts matter."},
+note:"Look at FPS (frames per second) in the corner. Your computer does three jobs: the CPU calculates the blocks, the RAM keeps them in memory, and the GPU draws the triangles. A bigger world asks more from all three. A phone has less power than a gaming PC, so this page makes the world smaller on phones. That is why computer parts matter so much for games."},
 code:{lead:"This is how the terrain is made, simplified. It is the floor loop from lesson 2 with one new loop inside for the height.",src:`for (let x = 0; x < world.size; x++) {
   for (let z = 0; z < world.size; z++) {
     let n = noise(x / world.scale, z / world.scale, world.seed);
@@ -50,11 +50,11 @@ links:[
 ["MDN: Math.random","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random","How JavaScript makes random numbers, with examples you can run."]],
 words:[["noise","smooth random numbers; close points get close values"],["seed","the starting number that decides the whole world"],["height map","a picture where bright means high and dark means low"],["scale","how stretched something is"],["generate","to make something with a rule, not by hand"],["CPU","the main chip; it does the calculations"],["RAM","memory; it keeps data while the computer works"],["FPS","frames per second; higher is smoother"],["function","a piece of code with a name; you give it input and it gives output"],["column","here: one stack of blocks from the bottom to the top"]],
 guide:[
-["10 min · Explore","He tries 10 seeds and picks his favorite world. Write the seed down."],
+["10 min · Explore","The student tries 10 seeds and picks their favorite world. Write the seed down."],
 ["15 min · How it works","Turn on the height map and compare it with the 3D world. Read the five parts out loud."],
 ["15 min · Challenges","All five. During the big world, compare FPS on the phone and on the computer if you have both."],
 ["10 min · Cost","Read the note about CPU, RAM and GPU. Ask: if you had money for one part, which would make this faster?"],
-["10 min · Quiz and words","Quiz, then he explains seed and noise to you in English in two sentences."]],
+["10 min · Quiz and words","Quiz, then the student explains seed and noise to you in English in two sentences."]],
 init(ctx){
 const w=BC.world(ctx.fig,{dist:60,pitch:.65,yaw:.75,target:[0,4,0],max:160});
 const inst=BC.instanced(w.scene,512);

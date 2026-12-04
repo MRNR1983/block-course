@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const os = require("os");
+const { exec } = require("child_process");
 
 const PORT = Number(process.env.PORT) || 8080;
 const ROOT = __dirname;
@@ -152,6 +153,12 @@ server.on("upgrade", (req, sock) => {
   sock.on("error", () => leave(c));
 });
 
+server.on("error", e => {
+  if (e.code === "EADDRINUSE") console.log(`Port ${PORT} is busy. Maybe the server is already running. Close the other window or use another port.`);
+  else console.log("The server stopped: " + e.message);
+  process.exit(1);
+});
+
 server.listen(PORT, () => {
   console.log("Block Course server is running.");
   console.log(`On this computer:  http://localhost:${PORT}/lessons/7/`);
@@ -161,4 +168,8 @@ server.listen(PORT, () => {
     }
   }
   console.log("Press Ctrl + C to stop the server.");
+  if (process.env.NO_BROWSER) return;
+  const url = `http://localhost:${PORT}/lessons/7/`;
+  const cmd = process.platform === "darwin" ? `open "${url}"` : process.platform === "win32" ? `start "" "${url}"` : `xdg-open "${url}"`;
+  exec(cmd, () => {});
 });

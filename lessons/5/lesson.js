@@ -62,11 +62,11 @@ links:[
 ["Lode's Computer Graphics Tutorial: Raycasting","https://lodev.org/cgtutor/raycasting.html","A famous tutorial that builds a raycasting game step by step. For later, when you want a bigger challenge."]],
 words:[["ray","a straight line that starts at one point and goes forward"],["raycasting","shooting a ray to find what it hits"],["face","one flat side of a block"],["place","to put something somewhere"],["remove","to take something away"],["null","nothing; no value"],["tool","what you use to do a job; here Place or Remove"],["undo","to go back one step"],["design","to plan how something looks"],["tower","a tall, thin building"]],
 guide:[
-["10 min · Build freely","He builds anything for 10 minutes. Ask him what he is building, in English."],
+["10 min · Build freely","The student builds anything for 10 minutes. Ask what they are building, in English."],
 ["10 min · The ray","Turn on the ray. Tap blocks from different angles and talk about first hit and face."],
-["15 min · Block designer","He invents one or two blocks with a name and colors. Ask why the pattern repeats every few pixels."],
-["15 min · Your code","He edits chooseBlock with the hints and builds a striped tower."],
-["10 min · Quiz and save","Quiz and words. His world is kept in this browser and opens again in lesson 6."]],
+["15 min · Block designer","The student invents one or two blocks with a name and colors. Ask why the pattern repeats every few pixels."],
+["15 min · Your code","The student edits chooseBlock with the hints and builds a striped tower."],
+["10 min · Quiz and save","Quiz and words. The world is kept in this browser and opens again in lesson 6."]],
 init(ctx){
 const w=BC.world(ctx.fig,{dist:20,pitch:.6,yaw:.7,target:[0,2,0],max:60});
 let placed=0,removed=0,tool="place";const undo=[];

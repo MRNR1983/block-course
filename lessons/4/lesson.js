@@ -12,7 +12,7 @@ params:[
 {key:"view",code:"camera.view",kind:"choice",options:["first person","from outside"],def:"first person",label:"view",gap:true},
 {key:"hitbox",code:"showHitbox",kind:"bool",def:false,label:"show hitbox"}
 ],
-figExtra:`<div class="cross" id="cross"></div><div class="pad" id="pad"><div class="joy" id="joy"><i id="knob"></i></div><button class="jump" id="jumpb" type="button">Jump</button></div><div class="start" id="start"><div><p style="margin:0 0 12px">${BC.coarse?"Joystick to walk, drag to look, Jump to jump.":"W A S D or arrows to walk, mouse to look, Space to jump. Esc to stop."}</p><button class="next" id="go" type="button">${BC.icon.play} Play</button></div></div>`,
+figExtra:`<div class="cross" id="cross"></div><div class="pad" id="pad"><div class="joy" id="joy"><i id="knob"></i></div><button class="jump" id="jumpb" type="button">Jump</button></div><div class="start" id="start"><div><p style="margin:0 0 12px">${BC.coarse?"Joystick to walk, drag to look, Jump to jump.":"W A S D or arrows to walk, drag the mouse to look, Space to jump."}</p><button class="next" id="go" type="button">${BC.icon.play} Play</button></div></div><button class="stopb" id="stopb" type="button" hidden>Stop</button>`,
 fn:{title:"Your code: the fall function",name:"fall",intro:"Every frame, this function decides your new speed up or down. <code>velocity</code> is your speed (minus means down), <code>gravity</code> is how strong the pull is, <code>time</code> is the time of one frame. Change it, press Run, then jump.",template:`function fall(velocity, gravity, time) {
   return velocity - gravity * time;
 }`,hints:["Slow motion: divide the pull by 4. Try <code>return velocity - gravity * time / 4;</code>","Feather fall: never fall faster than 3. Try <code>return Math.max(velocity - gravity * time, -3);</code> Math.max picks the bigger number.","Crazy mode: change the minus to a plus and see what happens. If you fly away, the game puts you back."],
@@ -61,10 +61,10 @@ links:[
 ["MDN: Game development","https://developer.mozilla.org/en-US/docs/Games","Free guides to make games for the web, from the first loop to controls."]],
 words:[["physics","the rules of how things move"],["gravity","the force that pulls things down"],["velocity","speed with a direction"],["collision","when two things touch or hit"],["hitbox","the invisible box the game uses to check collisions"],["jump","to push yourself up into the air"],["first person","you see the world from the player's eyes"],["joystick","a stick or circle you push to move"],["ground","the surface you stand on"],["return","what a function gives back"]],
 guide:[
-["10 min · Play","He walks and jumps with normal physics. Ask: why don't you fall through the ground?"],
+["10 min · Play","The student walks and jumps with normal physics. Ask: why don't you fall through the ground?"],
 ["10 min · Hitbox","Switch to from outside with show hitbox. Walk into a wall and watch the box stop."],
-["15 min · Change physics","Moon and Jupiter. Ask him to guess before he jumps."],
-["15 min · Your code","He edits the fall function with the hints. Read the code out loud in English: return, velocity, gravity, time."],
+["15 min · Change physics","Moon and Jupiter. Ask the student to guess before they jump."],
+["15 min · Your code","The student edits the fall function with the hints. Read the code out loud in English: return, velocity, gravity, time."],
 ["10 min · Quiz and words","Quiz, words, and one sentence: what is gravity in a game?"]],
 init(ctx){
 const w=BC.world(ctx.fig,{orbit:false,fov:70});
@@ -83,15 +83,17 @@ const hits=(x,y,z)=>{const r=.3;for(let i=Math.floor(x-r);i<=Math.floor(x+r);i++
 const keys=new Set();let jumpReq=false,playing=false,walked=0;
 const input={x:0,z:0};
 const start=ctx.$("start"),go=ctx.$("go");
-go.addEventListener("click",()=>{start.hidden=true;playing=true;if(!BC.coarse){try{const p=w.canvas.requestPointerLock&&w.canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}});
-document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement!==w.canvas&&!BC.coarse){playing=false;start.hidden=false;keys.clear()}});
+const stopPlay=()=>{playing=false;keys.clear();jumpReq=false;input.x=0;input.z=0;start.hidden=false;ctx.$("stopb").hidden=true};
+go.addEventListener("click",()=>{start.hidden=true;playing=true;ctx.$("stopb").hidden=false});
+ctx.$("stopb").addEventListener("click",stopPlay);
+new IntersectionObserver(es=>{if(!es[0].isIntersecting&&playing)stopPlay()},{threshold:.35}).observe(ctx.fig);
 const KEYMAP={KeyW:"f",ArrowUp:"f",KeyS:"b",ArrowDown:"b",KeyA:"l",ArrowLeft:"l",KeyD:"r",ArrowRight:"r"};
-addEventListener("keydown",e=>{if(!playing)return;if(KEYMAP[e.code]){keys.add(KEYMAP[e.code]);e.preventDefault()}if(e.code==="Space"){jumpReq=true;e.preventDefault()}if(e.code==="Escape"){playing=false;start.hidden=false}});
+const typing=e=>{const t=e.target;return t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))};
+addEventListener("keydown",e=>{if(!playing||typing(e))return;if(e.code==="Escape"){stopPlay();return}if(KEYMAP[e.code]){keys.add(KEYMAP[e.code]);e.preventDefault()}if(e.code==="Space"){jumpReq=true;e.preventDefault()}});
 addEventListener("keyup",e=>{if(KEYMAP[e.code])keys.delete(KEYMAP[e.code])});
 addEventListener("blur",()=>keys.clear());
-document.addEventListener("mousemove",e=>{if(document.pointerLockElement===w.canvas){pl.yaw-=e.movementX*.0025;pl.pitch=Math.max(-1.4,Math.min(1.4,pl.pitch-e.movementY*.0025))}});
 let look=null;
-w.canvas.addEventListener("pointerdown",e=>{if(!playing)return;if(document.pointerLockElement===w.canvas)return;look={id:e.pointerId,x:e.clientX,y:e.clientY};(()=>{try{w.canvas.setPointerCapture(e.pointerId)}catch(_){}})()});
+w.canvas.addEventListener("pointerdown",e=>{if(!playing)return;look={id:e.pointerId,x:e.clientX,y:e.clientY};(()=>{try{w.canvas.setPointerCapture(e.pointerId)}catch(_){}})()});
 w.canvas.addEventListener("pointermove",e=>{if(!look||e.pointerId!==look.id)return;pl.yaw-=(e.clientX-look.x)*.006;pl.pitch=Math.max(-1.4,Math.min(1.4,pl.pitch-(e.clientY-look.y)*.006));look.x=e.clientX;look.y=e.clientY});
 const endLook=e=>{if(look&&e.pointerId===look.id)look=null};w.canvas.addEventListener("pointerup",endLook);w.canvas.addEventListener("pointercancel",endLook);
 const joy=ctx.$("joy"),knob=ctx.$("knob");let jid=null;

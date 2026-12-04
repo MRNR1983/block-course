@@ -63,10 +63,10 @@ links:[
 words:[["save","to keep data so it is not lost"],["load","to read saved data back"],["data","facts stored by a computer"],["JSON","a way to write data as text"],["string","text in a program"],["byte","a small unit of computer memory, about one letter"],["compress","to make data smaller without losing it"],["format","the way data is written"],["share","to give something to other people"],["paste","to put copied text somewhere"]],
 guide:[
 ["10 min · Look at the data","Turn on show the data, add blocks and watch the text grow. Find one block in the text and read x, y, z, type out loud."],
-["15 min · Your code","He writes worldToText with the hints. This is the first function he writes himself, so let him try before he opens the hints."],
+["15 min · Your code","The student writes worldToText with the hints. This is the first function they write on their own, so let them try before they open the hints."],
 ["10 min · Compression","Compare JSON and compact sizes. Ask: why are they different?"],
-["15 min · Share","He copies his world code and sends it to you or a friend by Telegram. Load it on another phone or computer."],
-["10 min · Quiz and words","Quiz and words. Next lesson is multiplayer: ask him who he wants to play with."]],
+["15 min · Share","The student copies their world code and sends it to you or a friend in a chat. Load it on another phone or computer."],
+["10 min · Quiz and words","Quiz and words. Next lesson is multiplayer: ask the student who they want to play with."]],
 init(ctx){
 const w=BC.world(ctx.fig,{dist:20,pitch:.6,yaw:.7,target:[0,2,0],max:60});
 const stored=BC.store.get(WKEY,null);

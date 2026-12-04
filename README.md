@@ -18,10 +18,11 @@ Open the course: https://mrnr1983.github.io/block-course/
 
 Lesson 7 includes a small server. It needs only Node.js, no other installs.
 
-1. Install Node.js (LTS) from https://nodejs.org
-2. Download this repository: green Code button, then Download ZIP. Unzip it.
-3. Open a terminal in the folder and run `node server.js`
-4. Friends on the same Wi-Fi open the address the server prints.
+1. Download the server kit: https://github.com/MRNR1983/block-course/archive/refs/heads/main.zip and unzip it.
+2. Double-click `start-server.command` (Mac) or `start-server.bat` (Windows). If Node.js is missing, the download page opens: install the LTS version and double-click again.
+3. Lesson 7 opens in your browser. Friends on the same Wi-Fi open the address shown in the window and press Connect.
+
+Phones and tablets can join as players but cannot run the server.
 
 ## How it is built
 
