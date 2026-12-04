@@ -31,7 +31,7 @@
   function pedirNombre(listo) {
     var velo = document.createElement('div');
     velo.className = 'bc-velo';
-    velo.innerHTML = '<form class="bc-caja"><h2>Welcome</h2><p>What is your name?</p><input required maxlength="30" autocomplete="given-name"><button class="bc-btn" type="submit">Start</button></form>';
+    velo.innerHTML = '<form class="bc-caja"><h2>Register</h2><p>Write your name to start the course.</p><input required maxlength="30" autocomplete="given-name"><button class="bc-btn" type="submit">Register</button></form>';
     document.body.appendChild(velo);
     var input = velo.querySelector('input');
     input.focus();
@@ -112,6 +112,7 @@
   function iniciar() {
     estilo();
     if (leer()) arrancar();
+    else if (leccion !== 'index') location.replace('../../');
     else pedirNombre(arrancar);
   }
 
