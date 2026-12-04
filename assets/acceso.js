@@ -7,9 +7,15 @@
   function leer() { try { return localStorage.getItem(CLAVE) || ''; } catch (e) { return ''; } }
   function guardar(n) { try { localStorage.setItem(CLAVE, n); } catch (e) {} }
 
+  function horaLocal() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function zonaLocal() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+
   function enviar(evento) {
     if (!cfg.registroUrl) return;
-    var datos = JSON.stringify({ nombre: leer(), leccion: leccion, evento: evento, fecha: new Date().toISOString() });
+    var datos = JSON.stringify({ nombre: leer(), leccion: leccion, evento: evento, fecha: new Date().toISOString(), local: horaLocal(), zona: zonaLocal() });
     try {
       if (navigator.sendBeacon) navigator.sendBeacon(cfg.registroUrl, new Blob([datos], { type: 'text/plain' }));
       else fetch(cfg.registroUrl, { method: 'POST', mode: 'no-cors', body: datos });
