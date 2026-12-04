@@ -50,7 +50,7 @@ history:[
 ["2011","WebGL 1.0 arrives: web browsers can use the graphics card. That is why this page works with no install."]],
 links:[
 ["three.js examples","https://threejs.org/examples/","Hundreds of 3D demos that run in the browser. Open one and look for numbers to change."],
-["Pixar in a Box","https://www.khanacademy.org/computing/pixar","How animated movies use math: perspective, light and textures."],
+["Pixar in a Box","https://pixar.com/pixar-in-a-box","How animated movies use math: perspective, light and textures."],
 ["MDN: Learn web development","https://developer.mozilla.org/en-US/docs/Learn","The reference for HTML, CSS and JavaScript, the languages of this course."],
 ["The Coding Train","https://thecodingtrain.com","Fun video lessons about coding games, art and simulations."]],
 words:[["block","a cube, the smallest piece of the world"],["size","how big something is"],["speed","how fast it turns; minus means the other direction"],["axis / axes","a line to measure position; x, y and z are three axes"],["rotate","to turn around a point"],["texture","the picture painted on each face"],["point","a place in space, with x, y and z numbers"],["triangle","a shape with 3 corners; 3D worlds are made of them"],["perspective","far things look smaller"],["pixel","one tiny square of color on the screen"],["frame","one picture of the game; about 60 every second"],["variable","a box with a name that keeps a value"],["GPU","the graphics card; it draws the triangles very fast"],["library","code that other people wrote, free for you to use"]],
