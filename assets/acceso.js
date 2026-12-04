@@ -65,14 +65,54 @@
       try { localStorage.setItem(clave, '1'); } catch (e) {}
       b.textContent = 'Lesson done';
       b.disabled = true;
+      candados();
     });
     document.body.appendChild(b);
   }
 
+  function terminada(n) { try { return n < 1 || localStorage.getItem('bc_fin_' + n) === '1'; } catch (e) { return false; } }
+
+  function numeroDe(a) {
+    var m = (a.getAttribute('href') || '').match(/^(?:\.\.\/|lessons\/)(\d+)\/?$/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function candados() {
+    var enlaces = document.querySelectorAll('a[href]');
+    for (var i = 0; i < enlaces.length; i++) {
+      var a = enlaces[i], n = numeroDe(a);
+      if (!n) continue;
+      var abierta = terminada(n - 1);
+      a.style.pointerEvents = abierta ? '' : 'none';
+      a.style.opacity = abierta ? '' : '0.35';
+      a.setAttribute('aria-disabled', abierta ? 'false' : 'true');
+      if (!abierta) a.title = 'Finish lesson ' + (n - 1) + ' first';
+    }
+  }
+
+  function bloquearLeccion() {
+    var n = Number(leccion);
+    if (!n || terminada(n - 1)) return false;
+    enviar('bloqueado');
+    var velo = document.createElement('div');
+    velo.className = 'bc-velo';
+    velo.innerHTML = '<div class="bc-caja"><h2>Lesson locked</h2><p>Finish lesson ' + (n - 1) + ' and press "I finished this lesson" to open this one.</p><a class="bc-btn" style="display:block;text-align:center;text-decoration:none" href="../' + (n - 1) + '/">Go to lesson ' + (n - 1) + '</a></div>';
+    document.body.appendChild(velo);
+    return true;
+  }
+
+  function arrancar() {
+    enviar('entro');
+    if (bloquearLeccion()) return;
+    interfaz();
+    candados();
+    new MutationObserver(candados).observe(document.body, { childList: true, subtree: true });
+  }
+
   function iniciar() {
     estilo();
-    if (leer()) { enviar('entro'); interfaz(); }
-    else pedirNombre(function () { enviar('entro'); interfaz(); });
+    if (leer()) arrancar();
+    else pedirNombre(arrancar);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
